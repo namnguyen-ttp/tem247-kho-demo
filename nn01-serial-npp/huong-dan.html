@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NN-01 · Hướng dẫn kỹ thuật — Quản lý Serial theo NPP</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0f7a3d;--ink:#14211b;--mut:#5b6b63;--line:#dfe5e2}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 "Be Vietnam Pro",Arial,sans-serif;color:var(--ink);background:#fff}
+header{background:var(--g);color:#fff;padding:22px 20px}header h1{margin:0;font-size:26px;line-height:1.2}header p{margin:6px 0 0;opacity:.9}
+main{max-width:860px;margin:0 auto;padding:10px 18px 40px}
+h2{color:var(--g);font-size:21px;margin:28px 0 8px;border-bottom:2px solid var(--g);padding-bottom:4px}
+.box{background:#f3f8f5;border:1px solid #cfe3d7;border-radius:12px;padding:12px 16px;margin:10px 0}
+.warn{background:#fff4cc;border-color:#e6d28a}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}th{background:#eef3f0}
+ol li,ul li{margin:4px 0}code{background:#eef3f0;padding:1px 6px;border-radius:6px}
+.ck li{list-style:none;margin-left:-20px}.ck li::before{content:"☐ ";font-size:18px}
+a{color:var(--g);font-weight:600}
+@media print{header{-webkit-print-color-adjust:exact;print-color-adjust:exact}h2{break-after:avoid}.box,table,tr{break-inside:avoid}}
+</style></head><body>
+<header><h1>NN-01 · Quản lý Serial theo Nhà phân phối</h1><p>Hướng dẫn cho kỹ thuật: test, đi demo và cài cho khách · Phiên bản 1.0.0 · 14/12/2026</p></header>
+<main>
+
+<h2>1. Thông tin nhanh</h2>
+<table>
+<tr><th style="width:34%">Link phần mềm demo</th><td><b>https://namnguyen-ttp.github.io/demo-namnguyen/nn01-serial-npp/</b><br><small>Mở bằng Chrome trên máy tính (để in tem) hoặc điện thoại (để xem/tra cứu).</small></td></tr>
+<tr><th>Vào nhanh</th><td>Màn hình đăng nhập → bấm <b>"▶ Vào bản DEMO"</b> (có sẵn dữ liệu mẫu)</td></tr>
+<tr><th>Tài khoản demo</th><td>Quản lý: <code>admin</code> / <code>123456</code><br>Nhân viên: <code>kho1</code> / <code>1111</code> (chỉ Quét xuất + Tra cứu)</td></tr>
+<tr><th>Dữ liệu demo</th><td>12 sản phẩm có ảnh (5 nhóm), 4 NPP, 240 tem serial (144 đã xuất, 96 trong kho)</td></tr>
+<tr><th>Video hướng dẫn</th><td>Có trong trang kho demo (mục NN-01): demo đầy đủ, sản phẩm/nhóm/serial, danh mục nhóm, phân quyền + Excel</td></tr>
+</table>
+<div class="box warn"><b>Lưu ý:</b> Dữ liệu lưu trên chính máy/trình duyệt đang mở. Máy nào cũng phải bấm "Vào bản DEMO" một lần. Khi công ty cập nhật phiên bản mới, chỉ cần <b>tải lại trang</b> — phần mềm và dữ liệu demo tự cập nhật, đầu trang hiện dòng vàng "Đã cập nhật phiên bản…".</div>
+
+<h2>2. Checklist trước khi đi gặp khách</h2>
+<ul class="ck">
+<li>Laptop có Chrome, đã mở link và bấm "Vào bản DEMO" (đầu trang đúng phiên bản mới nhất)</li>
+<li>Máy in tem GoDEX + dây nguồn + cáp USB/LAN, đã cài driver, in thử 1 tem</li>
+<li>Cuộn tem decal 50×30 mm + ribbon</li>
+<li>Súng quét mã vạch (cắm USB, mở Notepad quét thử ra chữ)</li>
+<li>Điện thoại có Chrome để demo quét bằng camera (tem QR)</li>
+<li>Vài tem đã in sẵn (1 tem đã xuất, 1 tem trong kho) để demo tra cứu</li>
+<li>File "Mau_khai_bao_san_pham.xlsx" và ảnh "Quy trình 6 bước" để gửi khách</li>
+</ul>
+
+<h2>3. Kịch bản demo 10 phút</h2>
+<table>
+<tr><th style="width:8%">#</th><th style="width:42%">Bấm / làm</th><th>Nói với khách</th></tr>
+<tr><td>1</td><td>Mở ảnh quy trình 6 bước</td><td>"Mỗi sản phẩm dán 1 tem có số serial riêng. Xuất cho NPP nào là quét, sau này gặp hàng ngoài thị trường quét là biết của NPP nào."</td></tr>
+<tr><td>2</td><td>Tab <b>Sản phẩm</b>: xem danh sách có ảnh, lọc theo nhóm</td><td>"Khai báo sản phẩm 1 lần, có ảnh, có nhóm. Nhiều sản phẩm thì nhập bằng Excel."</td></tr>
+<tr><td>3</td><td>Thêm 1 sản phẩm mới: mã tự gợi ý → tên → chọn nhóm → chụp ảnh → Lưu</td><td>"Mã hàng tự nhảy số, không cần nhớ."</td></tr>
+<tr><td>4</td><td>Gõ trùng mã/tên → thấy báo <b>TRÙNG</b></td><td>"Phần mềm chặn nhập trùng."</td></tr>
+<tr><td>5</td><td>Tab <b>Nhà phân phối</b>: xem danh sách tên, địa chỉ, SĐT</td><td>"Mỗi NPP 1 hồ sơ, trùng tên/SĐT cũng báo."</td></tr>
+<tr><td>6</td><td>Tab <b>In tem</b>: chọn sản phẩm, số lượng 3 → Tạo tem → In ra máy GoDEX</td><td>"Cùng mã hàng nhưng mỗi tem 1 số serial riêng, không bao giờ trùng." Chỉ danh sách serial bên dưới.</td></tr>
+<tr><td>7</td><td>Tab <b>Quét xuất hàng</b>: chọn NPP → quét 2 tem vừa in</td><td>"Quét là ghi luôn NPP, ngày giờ, người quét."</td></tr>
+<tr><td>8</td><td>Quét lại 1 tem vừa xuất</td><td>"Quét trùng → báo ngay, không ghi 2 lần."</td></tr>
+<tr><td>9</td><td>Tab <b>Tra cứu</b>: quét tem đã xuất → hiện NPP, địa chỉ, SĐT. Gõ <code>SP01-999999</code> → báo tem giả</td><td>"Gặp hàng bán lấn vùng là biết ngay của NPP nào."</td></tr>
+<tr><td>10</td><td>Tab <b>Báo cáo</b>: số lượng theo nhóm, theo NPP</td><td>"Biết NPP nào lấy bao nhiêu, tồn kho bao nhiêu, xuất Excel."</td></tr>
+<tr><td>11</td><td>Đăng xuất → đăng nhập <code>kho1</code></td><td>"Nhân viên chỉ thấy phần được giao, không xóa/sửa được."</td></tr>
+</table>
+<div class="box">Demo xong: đăng nhập admin → tab Sản phẩm → <b>"Xóa toàn bộ, làm lại từ đầu"</b> hoặc <b>"Nạp dữ liệu demo"</b> để khách sau xem lại từ đầu.</div>
+
+<h2>4. Xử lý tình huống hay gặp</h2>
+<table>
+<tr><th style="width:38%">Gặp</th><th>Cách xử lý</th></tr>
+<tr><td>Quét súng không ra gì</td><td>Bấm chuột vào ô "Quét tem" trước khi quét. Thử quét vào Notepad xem súng có hoạt động.</td></tr>
+<tr><td>In tem bị lệch / nhiều trang trắng</td><td>Hộp thoại in: chọn máy GoDEX, khổ giấy = đúng kích thước tem, lề = Không, tỷ lệ 100%.</td></tr>
+<tr><td>Không thấy nút/tab</td><td>Đang đăng nhập nhân viên → đăng xuất, vào admin.</td></tr>
+<tr><td>Camera điện thoại không mở</td><td>Mở link bằng Chrome, cho phép quyền camera; dùng tem QR.</td></tr>
+<tr><td>Dữ liệu demo mất / lộn xộn</td><td>Admin → tab Sản phẩm → "Nạp dữ liệu demo".</td></tr>
+<tr><td>Không thấy dòng "Đã cập nhật phiên bản"</td><td>Tải lại trang (kéo xuống / F5). Vẫn không có: báo anh Nam.</td></tr>
+</table>
+
+<h2>5. Cài cho khách dùng thật</h2>
+<ol>
+<li>Mở phần mềm trên máy khách → đăng nhập <code>admin / 123456</code> → tab Sản phẩm → <b>"Xóa toàn bộ, làm lại từ đầu"</b> (bỏ dữ liệu mẫu).</li>
+<li>Tab <b>Tài khoản</b>: đổi mật khẩu admin, tạo tài khoản cho nhân viên kho, tick quyền.</li>
+<li>Tab Sản phẩm: khai báo <b>nhóm</b> → <b>Xuất file Excel</b> → khách điền sản phẩm → <b>nhập lại</b> → thêm ảnh bằng nút Sửa.</li>
+<li>Tab <b>Nhà phân phối</b>: nhập danh sách NPP của khách.</li>
+<li>In thử 3 tem → quét xuất thử → tra cứu thử → hướng dẫn khách bấm "Tải bản sao lưu" mỗi ngày.</li>
+</ol>
+<div class="box warn">Bản hiện tại lưu dữ liệu trên 1 máy. Khách cần nhiều máy / nhiều kho dùng chung → báo anh Nam để làm bản có máy chủ.</div>
+
+<h2>6. Lịch sử cập nhật</h2>
+<table><tr><th style="width:22%">Phiên bản</th><th>Nội dung</th></tr>
+<tr><td>1.0.0 · 14/12/2026</td><td>Bản đầu tiên cho kỹ thuật test: in tem serial, quét xuất theo NPP, tra cứu, báo cáo theo nhóm, danh mục nhóm, ảnh sản phẩm, xuất/nhập Excel, phân quyền, nút Vào bản DEMO.</td></tr></table>
+<p style="color:var(--mut);margin-top:24px">Công ty TNHH TMDV Nam Nguyễn · Hotline/Zalo 0989 139 333</p>
+</main></body></html>
