@@ -14,6 +14,7 @@ Link kho demo: https://namnguyen-ttp.github.io/tem247-kho-demo/
 | Mã | Tên | Thư mục | Phiên bản |
 |---|---|---|---|
 | NN-01 | Quản lý Serial NPP | nn01-serial-npp | 1.0.0 (14/12/2026) |
+| NN-02 | Nam Nguyễn Label | repo riêng: tem247-nn02-nam-nguyen-label (bản thử: nam-nguyen-label--thu-lziinaoz.web.app · bản thật: intem.namnguyeninfotech.com) | bản đang chạy |
 
 ## Cập nhật phiên bản
 1. Sửa phần mềm, tăng `APP.ver` + ghi `APP.moi` (có gì mới) trong `index.html` của dự án.
