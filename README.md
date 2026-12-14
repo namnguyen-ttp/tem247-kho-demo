@@ -1,8 +1,8 @@
-# Kho demo Nam Nguyễn (tài khoản GitHub: namnguyen-ttp)
+# TEM247 · Kho demo (GitHub: namnguyen-ttp/tem247-kho-demo · chủ: Nam Nguyễn)
 
 Nơi chứa các ứng dụng demo cho kỹ thuật test và đi demo khách. Đẩy lên nhánh `main` là GitHub Pages (Settings → Pages → Deploy from branch: main, thư mục /root) tự cập nhật link sau 1–2 phút.
 
-Link kho demo: https://namnguyen-ttp.github.io/demo-namnguyen/
+Link kho demo: https://namnguyen-ttp.github.io/tem247-kho-demo/
 
 ## Quy tắc đặt tên dự án
 - Mã dự án: `NN-xx` (NN-01, NN-02, ...) + tên ngắn tiếng Việt.
