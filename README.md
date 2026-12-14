@@ -13,7 +13,7 @@ Link kho demo: https://namnguyen-ttp.github.io/demo-namnguyen/
 ## Danh sách dự án
 | Mã | Tên | Thư mục | Phiên bản |
 |---|---|---|---|
-| NN-01 | Quản lý Serial theo Nhà phân phối | nn01-serial-npp | 1.0.0 (14/12/2026) |
+| NN-01 | Quản lý Serial NPP | nn01-serial-npp | 1.0.0 (14/12/2026) |
 
 ## Cập nhật phiên bản
 1. Sửa phần mềm, tăng `APP.ver` + ghi `APP.moi` (có gì mới) trong `index.html` của dự án.
