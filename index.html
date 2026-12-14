@@ -29,11 +29,11 @@ const P=[
   video:[['1_Demo_day_du.mp4','Video demo đầy đủ'],['2_San_pham_nhom_serial.mp4','Sản phẩm · nhóm · serial'],['3_Danh_muc_nhom.mp4','Danh mục nhóm'],['4_Phan_quyen_nhap_Excel.mp4','Phân quyền · Excel']],
   file:[['Quy_trinh_tem_serial_NPP.png','Ảnh quy trình gửi khách'],['Mau_khai_bao_san_pham.xlsx','File Excel mẫu']],
   tk:'Quản lý admin / 123456 · Nhân viên kho1 / 1111'},
- {ma:'NN-02',ten:'Nam Nguyễn Label (thiết kế & in tem)',ver:'bản đang chạy',ngay:'14/12/2026',tt:'Đang test',
+ {ma:'NN-02',dir:'nn02-nam-nguyen-label',ten:'Nam Nguyễn Label (thiết kế & in tem)',ver:'bản đang chạy',ngay:'14/12/2026',tt:'Đang test',
   link:'https://nam-nguyen-label--thu-lziinaoz.web.app/',that:'https://intem.namnguyeninfotech.com',
   mo:'Thiết kế tem kéo thả, in hàng loạt từ Excel, in qua máy in LAN/GoDEX, in từ điện thoại. Link test là BẢN THỬ — bản thật của khách chỉ cập nhật khi anh Nam duyệt.',
-  test:['Đăng nhập bằng tài khoản test được cấp','Thiết kế 1 tem mới: chữ, mã vạch, QR, hình','In hàng loạt từ file Excel','In thử ra máy GoDEX (EZ520/EZ530/RT700) qua LAN','Mở trên điện thoại: xem, chỉnh, in'],
-  video:[],file:[],tk:'Dùng tài khoản test anh Nam cấp (không dùng tài khoản của khách)'}
+  test:['Đăng nhập tài khoản test','Thiết kế 1 tem mới: chữ, mã vạch, QR, hình → Lưu mẫu','In nhanh: quét/gõ mã hàng → in','In PDF vận đơn Shopee/TikTok 100×150','Nhập Excel → In hàng loạt có số thứ tự','In thử ra máy GoDEX qua LAN, chỉnh lệch X/Y','Mở trên điện thoại: xem, chỉnh, in'],
+  video:[],file:[],tk:'Email kythuat.test@tem247.vn · Mật khẩu kythuat2026'}
 ];
 const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('list').innerHTML=P.map((p,i)=>`<div class="card"><span class="code">${e(p.ma)}</span><span class="st">${e(p.tt)}</span>

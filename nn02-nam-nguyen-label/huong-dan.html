@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NN-02 · Hướng dẫn kỹ thuật — Nam Nguyễn Label</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0f7a3d;--ink:#14211b;--mut:#5b6b63;--line:#dfe5e2}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 "Be Vietnam Pro",Arial,sans-serif;color:var(--ink);background:#fff}
+header{background:var(--g);color:#fff;padding:22px 20px}header h1{margin:0;font-size:26px;line-height:1.2}header p{margin:6px 0 0;opacity:.9}
+main{max-width:860px;margin:0 auto;padding:10px 18px 40px}
+h2{color:var(--g);font-size:21px;margin:28px 0 8px;border-bottom:2px solid var(--g);padding-bottom:4px}
+.box{background:#f3f8f5;border:1px solid #cfe3d7;border-radius:12px;padding:12px 16px;margin:10px 0}
+.warn{background:#fff4cc;border-color:#e6d28a}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}th{background:#eef3f0}
+ol li,ul li{margin:4px 0}code{background:#eef3f0;padding:1px 6px;border-radius:6px}
+.ck li{list-style:none;margin-left:-20px}.ck li::before{content:"☐ ";font-size:18px}
+a{color:var(--g);font-weight:600}
+@media print{header{-webkit-print-color-adjust:exact;print-color-adjust:exact}h2{break-after:avoid}.box,table,tr{break-inside:avoid}}
+</style></head><body>
+<header><h1>NN-02 · Nam Nguyễn Label</h1><p>Hướng dẫn cho kỹ thuật: thiết kế & in tem nhãn · Bản thử 14/12/2026</p></header>
+<main>
+<h2>1. Thông tin nhanh</h2>
+<table>
+<tr><th style="width:34%">Link bản thử (để test)</th><td><b>https://nam-nguyen-label--thu-lziinaoz.web.app/</b><br><small>Mở bằng Chrome. Máy tính để thiết kế/in, điện thoại để xem và in nhanh.</small></td></tr>
+<tr><th>Tài khoản test</th><td>Email: <b>kythuat.test@tem247.vn</b><br>Mật khẩu: <b>kythuat2026</b><br><small>Hạn dùng đến 14/12/2027. Chỉ dùng để test, không đưa cho khách.</small></td></tr>
+<tr><th>Bản thật của khách</th><td>intem.namnguyeninfotech.com — <b>không test trên bản thật</b>. Bản thật chỉ cập nhật khi anh Nam duyệt.</td></tr>
+<tr><th>Hỗ trợ</th><td>Hotline kỹ thuật 0936 595 973</td></tr>
+</table>
+<div class="box warn">⚠️ Email đăng nhập phải gõ đủ dạng <b>kythuat.test@tem247.vn</b>. Gõ “admin” sẽ báo “Email không đúng dạng”.</div>
+
+<h2>2. Các mục trong app</h2>
+<table>
+<tr><th style="width:26%">Mục</th><th>Dùng để làm gì</th></tr>
+<tr><td><b>In nhanh</b></td><td>Quét mã vạch hoặc gõ mã/tên hàng → app tự điền tem → chọn số lượng → bấm <b>In tem</b> (hoặc Enter).</td></tr>
+<tr><td><b>In PDF</b></td><td>In vận đơn Shopee, TikTok Shop, Lazada, GHN… Chọn file PDF, chọn khổ tem (mặc định 100×150), app tự cắt lề, xoay, co vừa tem.</td></tr>
+<tr><td><b>Thiết kế</b></td><td>Tạo tem: bấm đối tượng bên trái (chữ, mã vạch, QR, hình…) để thêm, kéo để di chuyển, kéo góc xanh để đổi cỡ. Đặt khổ tem, số tem/hàng, khe giữa tem. Bấm <b>Lưu mẫu</b>.</td></tr>
+<tr><td><b>Dữ liệu</b></td><td>Bảng dữ liệu để in. Nhập Excel/CSV hoặc dán từ Google Sheets. Trong tem gõ <code>{{Tên cột}}</code> để lấy dữ liệu. Cột <code>SoLuong</code> = số tem mỗi dòng.</td></tr>
+<tr><td><b>In hàng loạt</b></td><td>Chọn mẫu → chọn dòng dữ liệu → số thứ tự <code>{{STT}}</code> → máy in → <b>In ngay</b>. Chỉnh lệch X/Y nếu tem in lệch.</td></tr>
+<tr><td><b>Lịch sử</b></td><td>Mỗi lần in đều được ghi. In lại phải ghi lý do (ít nhất 5 ký tự).</td></tr>
+<tr><td><b>Mẫu tem</b></td><td>Mẫu đã lưu, thư viện mẫu có sẵn, nhân bản / chép / dán / nhập mẫu.</td></tr>
+</table>
+
+<h2>3. Kết nối máy in GoDEX (máy tính)</h2>
+<ol>
+<li>Nối máy GoDEX (EZ520/EZ530/RT700) vào máy tính hoặc mạng LAN.</li>
+<li>Chạy file <b>Chay In Tem.bat</b> trên máy tính đó.</li>
+<li>Mở app tại <code>http://localhost:8000</code> để in thẳng ra máy.</li>
+<li>Bấm <b>In thử tem thước</b>. Tem lệch phải 1 mm thì giảm X đi 1; lệch xuống 1 mm thì giảm Y đi 1. App nhớ cài đặt theo từng máy in.</li>
+<li>Muốn điện thoại in qua máy này: bật <b>Trạm in</b> và giữ app mở (thu nhỏ được).</li>
+</ol>
+
+<h2>4. Danh sách cần test</h2>
+<ul class="ck">
+<li>Đăng nhập bằng tài khoản test, đăng xuất, đăng nhập lại</li>
+<li>Thiết kế 1 tem mới: chữ, mã vạch, QR, hình → Lưu mẫu</li>
+<li>In nhanh: quét/gõ mã hàng → in 2–3 tem</li>
+<li>In PDF: in 1 vận đơn Shopee/TikTok khổ 100×150</li>
+<li>Dữ liệu: nhập 1 file Excel, dùng <code>{{Tên cột}}</code> và <code>SoLuong</code></li>
+<li>In hàng loạt có số thứ tự <code>{{STT}}</code></li>
+<li>In thử tem thước, chỉnh lệch X/Y</li>
+<li>Trạm in: in từ điện thoại qua máy tính</li>
+<li>Lịch sử: in lại 1 tem có ghi lý do</li>
+<li>Mở trên điện thoại: xem, chỉnh, in</li>
+</ul>
+
+<h2>5. Gặp lỗi thì làm gì</h2>
+<div class="box">Chụp màn hình + ghi lại các bước đã bấm, gửi vào nhóm. Anh Nam/Claude sửa trực tiếp trên bản thử. Có bản mới chỉ cần <b>tải lại trang</b> (kéo xuống trên điện thoại, F5 trên máy tính).</div>
+</main></body></html>
