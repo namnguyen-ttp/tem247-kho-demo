@@ -16,7 +16,7 @@ ol li,ul li{margin:4px 0}code{background:#eef3f0;padding:1px 6px;border-radius:6
 a{color:var(--g);font-weight:600}
 @media print{header{-webkit-print-color-adjust:exact;print-color-adjust:exact}h2{break-after:avoid}.box,table,tr{break-inside:avoid}}
 </style></head><body>
-<header><h1>NN-01 · Quản lý Serial NPP</h1><p>Hướng dẫn cho kỹ thuật: test, đi demo và cài cho khách · Phiên bản 1.0.1 · 15/12/2026</p></header>
+<header><h1>NN-01 · Quản lý Serial NPP</h1><p>Hướng dẫn cho kỹ thuật: test, đi demo và cài cho khách · Phiên bản 1.1.0 · 15/12/2026</p></header>
 <main>
 
 <h2>1. Thông tin nhanh</h2>
@@ -49,7 +49,7 @@ a{color:var(--g);font-weight:600}
 <tr><td>4</td><td>Gõ trùng mã/tên → thấy báo <b>TRÙNG</b></td><td>"Phần mềm chặn nhập trùng."</td></tr>
 <tr><td>5</td><td>Tab <b>Nhà phân phối</b>: xem danh sách tên, địa chỉ, SĐT</td><td>"Mỗi NPP 1 hồ sơ, trùng tên/SĐT cũng báo."</td></tr>
 <tr><td>6</td><td>Tab <b>In tem</b>: chọn sản phẩm, số lượng 3 → Tạo tem → In ra máy GoDEX</td><td>"Cùng mã hàng nhưng mỗi tem 1 số serial riêng, không bao giờ trùng." Chỉ danh sách serial bên dưới.</td></tr>
-<tr><td>7</td><td>Tab <b>Quét xuất hàng</b>: chọn NPP → quét 2 tem vừa in</td><td>"Quét là ghi luôn NPP, ngày giờ, người quét."</td></tr>
+<tr><td>7</td><td>Tab <b>Quét xuất hàng</b>: chọn NPP → quét 2 tem vừa in → bấm <b>Lập &amp; in phiếu xuất hàng</b></td><td>"Quét là ghi luôn NPP, ngày giờ, người quét. Xong bấm 1 nút ra phiếu xuất có số lượng và dải serial để NPP ký nhận."</td></tr>
 <tr><td>8</td><td>Quét lại 1 tem vừa xuất</td><td>"Quét trùng → báo ngay, không ghi 2 lần."</td></tr>
 <tr><td>9</td><td>Tab <b>Tra cứu</b>: quét tem đã xuất → hiện NPP, địa chỉ, SĐT. Gõ <code>SP01-999999</code> → báo tem giả</td><td>"Gặp hàng bán lấn vùng là biết ngay của NPP nào."</td></tr>
 <tr><td>10</td><td>Tab <b>Báo cáo</b>: số lượng theo nhóm, theo NPP</td><td>"Biết NPP nào lấy bao nhiêu, tồn kho bao nhiêu, xuất Excel."</td></tr>
@@ -71,7 +71,7 @@ a{color:var(--g);font-weight:600}
 <h2>5. Cài cho khách dùng thật</h2>
 <ol>
 <li>Mở phần mềm trên máy khách → đăng nhập <code>admin / 123456</code> → tab Sản phẩm → <b>"Xóa toàn bộ, làm lại từ đầu"</b> (bỏ dữ liệu mẫu).</li>
-<li>Tab <b>Tài khoản</b>: đổi mật khẩu admin, tạo tài khoản cho nhân viên kho, tick quyền.</li>
+<li>Tab <b>Tài khoản</b>: nhập <b>thông tin công ty</b> (in trên phiếu xuất), đổi mật khẩu admin, tạo tài khoản cho nhân viên kho, tick quyền.</li>
 <li>Tab Sản phẩm: khai báo <b>nhóm</b> → <b>Xuất file Excel</b> → khách điền sản phẩm → <b>nhập lại</b> → thêm ảnh bằng nút Sửa.</li>
 <li>Tab <b>Nhà phân phối</b>: nhập danh sách NPP của khách.</li>
 <li>In thử 3 tem → quét xuất thử → tra cứu thử → hướng dẫn khách bấm "Tải bản sao lưu" mỗi ngày.</li>
@@ -80,6 +80,6 @@ a{color:var(--g);font-weight:600}
 
 <h2>6. Lịch sử cập nhật</h2>
 <table><tr><th style="width:22%">Phiên bản</th><th>Nội dung</th></tr>
-<tr><td>1.0.1 · 15/12/2026</td><td>Sửa lỗi in thừa 1 tờ tem trắng ở cuối (in 5 tem ra 6 tờ). Giờ in bao nhiêu tem ra đúng bấy nhiêu tờ.</td></tr><tr><td>1.0.0 · 14/12/2026</td><td>Bản đầu tiên cho kỹ thuật test: in tem serial, quét xuất theo NPP, tra cứu, báo cáo theo nhóm, danh mục nhóm, ảnh sản phẩm, xuất/nhập Excel, phân quyền, nút Vào bản DEMO.</td></tr></table>
+<tr><td>1.1.0 · 15/12/2026</td><td>Thêm Phiếu xuất hàng: quét xuất xong bấm “Lập &amp; in phiếu xuất hàng” (in A4, gom theo sản phẩm, có số lượng và dải số serial, chỗ ký). Danh sách phiếu đã lập, bấm In lại. Thông tin công ty in trên phiếu nhập ở mục Tài khoản.</td></tr><tr><td>1.0.1 · 15/12/2026</td><td>Sửa lỗi in thừa 1 tờ tem trắng ở cuối (in 5 tem ra 6 tờ). Giờ in bao nhiêu tem ra đúng bấy nhiêu tờ.</td></tr><tr><td>1.0.0 · 14/12/2026</td><td>Bản đầu tiên cho kỹ thuật test: in tem serial, quét xuất theo NPP, tra cứu, báo cáo theo nhóm, danh mục nhóm, ảnh sản phẩm, xuất/nhập Excel, phân quyền, nút Vào bản DEMO.</td></tr></table>
 <p style="color:var(--mut);margin-top:24px">Công ty TNHH TMDV Nam Nguyễn · Hotline/Zalo 0989 139 333</p>
 </main></body></html>
